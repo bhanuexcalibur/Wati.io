@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wati x Bhanu Kumar · PMM Enablement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:     #0a0c0b;
+  --bg2:    #0f1210;
+  --bg3:    #141816;
+  --bg4:    #1a1f1c;
+  --bg5:    #212720;
+  --bdr:    rgba(255,255,255,0.06);
+  --bmd:    rgba(255,255,255,0.11);
+  --blg:    rgba(255,255,255,0.18);
+  --t1:     #eef0ed;
+  --t2:     #91968f;
+  --t3:     #484d46;
+  --wati:   #25D366;
+  --wdim:   rgba(37,211,102,0.1);
+  --wglo:   rgba(37,211,102,0.16);
+  --wt:     #4de089;
+  --teal:   #00b4a0;
+  --tdim:   rgba(0,180,160,0.1);
+  --tt:     #2dd4c4;
+  --amber:  #f59e0b;
+  --adim:   rgba(245,158,11,0.1);
+  --at:     #fbbf24;
+  --red:    #e05858;
+  --rdim:   rgba(224,88,88,0.1);
+  --rt:     #f07070;
+  --blue:   #5b8cf7;
+  --bdim:   rgba(91,140,247,0.1);
+  --bt:     #7aacff;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:64px;}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'Syne',system-ui,sans-serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* READING BAR */
+.rbar{position:fixed;top:0;left:0;height:2px;background:var(--wati);z-index:400;width:0%;transition:width 0.1s linear;}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(10,12,11,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;gap:16px;
+}
+.nav-logo{
+  font-family:'Inconsolata',monospace;font-size:12px;letter-spacing:0.06em;
+  color:var(--t1);white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .sep{color:var(--t3);margin:0 9px;}
+.nav-logo .w{color:var(--wt);}
+.nav-links{display:flex;gap:2px;flex-wrap:nowrap;}
+.np{
+  font-family:'Inconsolata',monospace;font-size:12px;font-weight:500;
+  padding:5px 14px;border-radius:100px;border:1px solid transparent;
+  color:var(--t2);background:transparent;text-decoration:none;
+  transition:all 0.14s;white-space:nowrap;letter-spacing:0.03em;
+}
+.np:hover{border-color:var(--bdr);color:var(--t1);}
+.np.cta{background:var(--wati);border-color:var(--wati);color:#0a0c0b;font-weight:600;}
+.np.cta:hover{opacity:0.88;}
+
+.hbg{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;
+}
+.hbg span{display:block;width:20px;height:1.5px;background:var(--t1);border-radius:2px;transition:transform 0.3s,opacity 0.3s;}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{
+  display:none;position:fixed;inset:0;top:60px;
+  background:var(--bg);z-index:290;
+  flex-direction:column;padding:36px 5vw;gap:0;
+  border-top:1px solid var(--bdr);
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{
+  display:block;font-size:22px;font-weight:700;
+  font-family:'Syne',sans-serif;
+  color:var(--t1);text-decoration:none;
+  padding:18px 0;border-bottom:1px solid var(--bdr);letter-spacing:-0.01em;
+}
+.mob-menu a.cm{color:var(--wt);border-bottom:none;}
+
+@media(max-width:760px){
+  .nav-links{display:none;}
+  .hbg{display:flex;}
+}
+
+/* LAYOUT */
+.wrap{max-width:1160px;margin:0 auto;padding:0 5vw;}
+section{padding:84px 0;border-bottom:1px solid var(--bdr);}
+
+/* COVER */
+.cover{
+  padding:104px 5vw 80px;max-width:1160px;margin:0 auto;
+  position:relative;overflow:hidden;border-bottom:1px solid var(--bdr);
+}
+.cover::before{
+  content:'';position:absolute;top:-60px;right:-100px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,var(--wglo) 0%,transparent 60%);
+  pointer-events:none;
+}
+.c-kicker{
+  font-family:'Inconsolata',monospace;font-size:11px;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:32px;display:block;position:relative;z-index:1;
+}
+.c-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(40px,7.5vw,90px);
+  font-weight:800;line-height:0.95;letter-spacing:-0.03em;
+  color:var(--t1);margin-bottom:28px;position:relative;z-index:1;
+}
+.c-title .fade{color:var(--t3);}
+.c-title .accent{color:var(--wati);}
+.c-sub{
+  font-size:clamp(15px,1.7vw,18px);color:var(--t2);
+  line-height:1.82;max-width:620px;margin-bottom:36px;
+  font-family:'Lora',serif;font-weight:400;position:relative;z-index:1;
+}
+.c-sub strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+.c-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--wdim);border:1px solid rgba(37,211,102,0.2);
+  color:var(--wt);font-family:'Inconsolata',monospace;
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  padding:9px 18px;border-radius:6px;margin-bottom:60px;position:relative;z-index:1;
+}
+.c-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--wati);}
+.c-foot{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:28px;border-top:1px solid var(--bdr);flex-wrap:wrap;gap:20px;
+}
+.c-info{font-size:13.5px;color:var(--t2);line-height:2.0;}
+.c-info strong{display:block;font-size:15px;color:var(--t1);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:2px;}
+.c-toc{display:flex;flex-direction:column;align-items:flex-end;}
+.tl{
+  font-family:'Inconsolata',monospace;font-size:11px;color:var(--t3);
+  line-height:2.4;padding-right:12px;
+  border-right:2px solid var(--wati);
+  text-decoration:none;transition:color 0.14s;letter-spacing:0.04em;
+}
+.tl:hover{color:var(--t2);}
+
+/* SECTION HEADER */
+.sec-ey{display:flex;align-items:center;gap:12px;margin-bottom:40px;}
+.sec-num{
+  font-family:'Inconsolata',monospace;font-size:11px;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--wt);background:var(--wdim);border:1px solid rgba(37,211,102,0.2);
+  padding:4px 14px;border-radius:100px;white-space:nowrap;
+}
+.sec-nm{
+  font-family:'Inconsolata',monospace;font-size:11px;font-weight:400;
+  letter-spacing:0.15em;text-transform:uppercase;color:var(--t3);
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.52s ease,transform 0.52s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* ===== SECTION 01: GAP DIAGNOSIS ===== */
+.diag-intro{
+  font-family:'Lora',serif;font-size:clamp(20px,2.8vw,30px);
+  font-weight:400;font-style:italic;color:var(--t1);
+  line-height:1.4;max-width:700px;margin-bottom:36px;letter-spacing:-0.01em;
+}
+.diag-intro em{color:var(--wati);font-style:normal;}
+
+.diag-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:18px;overflow:hidden;margin-bottom:28px;}
+@media(max-width:720px){.diag-grid{grid-template-columns:1fr;}}
+.diag-cell{background:var(--bg2);padding:26px 28px;}
+.diag-cell.hdr{background:var(--bg3);padding:18px 28px;border-bottom:1px solid var(--bdr);}
+.diag-cell.full{grid-column:1/-1;}
+.dc-label{
+  font-family:'Inconsolata',monospace;font-size:10px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:12px;
+}
+.dc-label.green{color:var(--wt);}
+.dc-label.amber{color:var(--at);}
+.dc-label.red{color:var(--rt);}
+.dc-title{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:8px;letter-spacing:-0.01em;}
+.dc-body{font-size:13.5px;color:var(--t2);line-height:1.78;font-family:'Lora',serif;}
+.dc-body strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+
+.gap-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:0;}
+@media(max-width:720px){.gap-cards{grid-template-columns:1fr;}}
+.gap-card{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:14px;padding:22px;
+  position:relative;overflow:hidden;
+}
+.gap-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+}
+.gap-card.g1::before{background:linear-gradient(90deg,var(--red),transparent);}
+.gap-card.g2::before{background:linear-gradient(90deg,var(--amber),transparent);}
+.gap-card.g3::before{background:linear-gradient(90deg,var(--blue),transparent);}
+.gap-num{
+  font-family:'Inconsolata',monospace;font-size:11px;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;
+}
+.gap-card.g1 .gap-num{color:var(--rt);}
+.gap-card.g2 .gap-num{color:var(--at);}
+.gap-card.g3 .gap-num{color:var(--bt);}
+.gap-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:8px;line-height:1.3;letter-spacing:-0.01em;}
+.gap-body{font-size:13px;color:var(--t2);line-height:1.72;font-family:'Lora',serif;}
+.gap-body strong{color:var(--t1);font-family:'Syne',sans-serif;}
+
+/* ===== SECTION 02: ENABLEMENT BLUEPRINT ===== */
+.bp-intro{font-size:15px;color:var(--t2);line-height:1.85;max-width:680px;margin-bottom:36px;font-family:'Lora',serif;}
+.bp-intro strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+
+.bp-shell{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;}
+.bp-hdr{
+  padding:22px 28px 18px;background:var(--bg3);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.bp-hdr h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--t1);letter-spacing:-0.01em;margin-bottom:3px;}
+.bp-hdr p{font-family:'Inconsolata',monospace;font-size:12px;color:var(--t3);}
+.phase-badge{
+  font-family:'Inconsolata',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+  padding:5px 13px;border-radius:4px;background:var(--wdim);color:var(--wt);
+  border:1px solid rgba(37,211,102,0.2);white-space:nowrap;
+}
+
+.bp-tabs{display:flex;gap:3px;background:var(--bg4);border:1px solid var(--bdr);border-radius:8px;padding:3px;flex-shrink:0;}
+.bptab{
+  font-family:'Inconsolata',monospace;font-size:11px;padding:6px 14px;
+  border:none;background:transparent;color:var(--t2);cursor:pointer;
+  border-radius:6px;transition:all 0.16s;letter-spacing:0.04em;white-space:nowrap;
+}
+.bptab.on{background:var(--bg2);color:var(--wt);border:1px solid rgba(37,211,102,0.2);box-shadow:0 1px 4px rgba(0,0,0,0.3);}
+
+.bp-body{padding:0;}
+.bpanel{display:none;padding:26px 28px;}
+.bpanel.on{display:block;}
+
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+@media(max-width:580px){.phase-grid{grid-template-columns:1fr;}}
+.pcell{background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:18px 20px;}
+.pcell-label{
+  font-family:'Inconsolata',monospace;font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:10px;padding-bottom:10px;
+  border-bottom:1px solid var(--bdr);
+}
+.pcell ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.pcell ul li{font-size:13.5px;color:var(--t2);line-height:1.65;padding-left:16px;position:relative;font-family:'Lora',serif;}
+.pcell ul li::before{content:'';position:absolute;left:0;top:10px;width:6px;height:1px;background:var(--wati);}
+.pcell ul li strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;}
+@media(max-width:480px){.metric-row{grid-template-columns:1fr 1fr;}}
+.mcard{background:var(--bg4);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;}
+.mcard-l{font-family:'Inconsolata',monospace;font-size:9.5px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;}
+.mcard-v{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--wati);line-height:1;margin-bottom:4px;letter-spacing:-0.02em;}
+.mcard-d{font-size:11.5px;color:var(--t3);line-height:1.5;}
+
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:14px;}
+.tl-row{display:grid;grid-template-columns:100px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--bdr);align-items:flex-start;}
+.tl-row:last-child{border-bottom:none;padding-bottom:0;}
+.tl-wk{font-family:'Inconsolata',monospace;font-size:10px;color:var(--wt);text-transform:uppercase;letter-spacing:0.08em;padding-top:2px;}
+.tl-txt{font-size:13.5px;color:var(--t2);line-height:1.72;font-family:'Lora',serif;}
+.tl-txt strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+
+.callout{
+  background:var(--bg3);border-left:3px solid var(--wati);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin-top:16px;
+  font-size:13.5px;color:var(--t2);line-height:1.78;font-family:'Lora',serif;
+}
+.callout strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+
+/* ===== SECTION 03: INTERNAL BUYER MAP ===== */
+.ibm-intro{font-size:15px;color:var(--t2);line-height:1.85;max-width:680px;margin-bottom:32px;font-family:'Lora',serif;}
+.ibm-intro strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+
+.persona-sel{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px;}
+@media(max-width:560px){.persona-sel{grid-template-columns:1fr;}}
+.ptab{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:11px;
+  padding:16px 18px;cursor:pointer;transition:all 0.17s;text-align:left;
+}
+.ptab:hover{border-color:var(--bmd);}
+.ptab.on{border-color:rgba(37,211,102,0.3);background:var(--wdim);}
+.ptab-role{font-family:'Inconsolata',monospace;font-size:9.5px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px;}
+.ptab.on .ptab-role{color:var(--wt);}
+.ptab-name{font-size:14px;font-weight:700;color:var(--t1);letter-spacing:-0.01em;}
+.ptab-sub{font-size:12px;color:var(--t2);margin-top:3px;font-family:'Lora',serif;}
+
+.pcard{background:var(--bg2);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;}
+.pcard-top{padding:20px 24px;border-bottom:1px solid var(--bdr);background:var(--bg3);}
+.pcard-tag{font-family:'Inconsolata',monospace;font-size:10px;color:var(--wt);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:9px;background:var(--wdim);border:1px solid rgba(37,211,102,0.18);display:inline-block;padding:3px 10px;border-radius:4px;}
+.pcard-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);letter-spacing:-0.01em;margin-bottom:4px;}
+.pcard-desc{font-size:13px;color:var(--t2);font-family:'Lora',serif;}
+.pcard-body{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:600px){.pcard-body{grid-template-columns:1fr;}}
+.pcard-col{padding:18px 22px;border-right:1px solid var(--bdr);}
+.pcard-col:last-child{border-right:none;}
+.pcard-col h5{font-family:'Inconsolata',monospace;font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:11px;}
+.pcard-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.pcard-col ul li{font-size:13px;color:var(--t2);line-height:1.65;padding-left:14px;position:relative;font-family:'Lora',serif;}
+.pcard-col ul li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:1px;background:var(--t3);}
+.pcard-msg{grid-column:1/-1;padding:18px 22px;border-top:1px solid var(--bdr);background:var(--bg3);}
+.pcard-msg h5{font-family:'Inconsolata',monospace;font-size:10px;color:var(--wt);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.pcard-msg p{font-size:15px;color:var(--t1);line-height:1.7;font-family:'Lora',serif;font-style:italic;}
+
+.p-prompt{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:16px;
+  padding:30px;font-size:14px;color:var(--t3);font-style:italic;text-align:center;
+  font-family:'Lora',serif;
+}
+.p-prompt.hide{display:none;}
+
+/* ===== SECTION 04: COPY SAMPLES ===== */
+.copy-intro{font-size:15px;color:var(--t2);line-height:1.85;max-width:680px;margin-bottom:32px;font-family:'Lora',serif;}
+.copy-intro strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+
+.cex{background:var(--bg2);border:1px solid var(--bdr);border-radius:18px;overflow:hidden;margin-bottom:14px;}
+.cex-top{
+  padding:14px 22px;background:var(--bg3);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.cex-ch{font-family:'Inconsolata',monospace;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;}
+.cbadge{font-family:'Inconsolata',monospace;font-size:10px;padding:3px 10px;border-radius:100px;letter-spacing:0.06em;}
+.cbadge.battlecard{background:var(--wdim);color:var(--wt);border:1px solid rgba(37,211,102,0.2);}
+.cbadge.onboard{background:var(--bdim);color:var(--bt);border:1px solid rgba(91,140,247,0.2);}
+.cbadge.objection{background:var(--adim);color:var(--at);border:1px solid rgba(245,158,11,0.2);}
+.cbadge.partner{background:var(--tdim);color:var(--tt);border:1px solid rgba(0,180,160,0.2);}
+
+.cex-body{padding:26px 28px;}
+.ched{font-family:'Syne',sans-serif;font-size:clamp(16px,2.2vw,21px);font-weight:700;color:var(--t1);line-height:1.2;letter-spacing:-0.015em;margin-bottom:14px;}
+.ctxt{font-size:14.5px;color:var(--t2);line-height:1.82;margin-bottom:18px;font-family:'Lora',serif;}
+.ctxt strong{color:var(--t1);font-family:'Syne',sans-serif;font-weight:600;}
+.ctxt em{font-style:italic;}
+.cwhy{font-size:13px;color:var(--t3);line-height:1.7;padding-top:16px;border-top:1px solid var(--bdr);font-family:'Lora',serif;}
+.cwhy strong{color:var(--t2);font-family:'Syne',sans-serif;font-style:normal;}
+
+/* objection table inside copy */
+.obj-table{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:13px;}
+.obj-table th{text-align:left;padding:10px 14px;font-family:'Inconsolata',monospace;font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);background:var(--bg3);border-bottom:1px solid var(--bdr);}
+.obj-table td{padding:13px 14px;border-bottom:1px solid var(--bdr);color:var(--t2);vertical-align:top;line-height:1.62;font-family:'Lora',serif;}
+.obj-table td:first-child{color:var(--t1);font-family:'Syne',sans-serif;font-size:13.5px;font-weight:600;}
+.obj-table tr:last-child td{border-bottom:none;}
+.obj-table tr:hover td{background:rgba(255,255,255,0.02);}
+
+/* ===== OTHER WORK ===== */
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px;}
+@media(max-width:720px){.wgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.wgrid{grid-template-columns:1fr;}}
+.wcard{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:14px;padding:22px;
+  text-decoration:none;display:flex;flex-direction:column;
+  transition:border-color 0.18s,transform 0.18s;
+}
+.wcard:hover{border-color:rgba(37,211,102,0.3);transform:translateY(-3px);}
+.wcard-tag{font-family:'Inconsolata',monospace;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.wcard h4{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;color:var(--t1);margin-bottom:7px;line-height:1.25;letter-spacing:-0.01em;}
+.wcard p{font-size:13px;color:var(--t2);line-height:1.65;flex:1;font-family:'Lora',serif;}
+.warr{display:block;font-size:16px;color:var(--t3);margin-top:14px;transition:color 0.18s,transform 0.18s;}
+.wcard:hover .warr{color:var(--wt);transform:translateX(4px);}
+
+/* SIGNATURE */
+.sig{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:22px;padding:64px 0 88px;
+}
+.sig-name{font-family:'Syne',sans-serif;font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-0.025em;color:var(--t1);margin-bottom:12px;}
+.sig-name span{color:var(--wati);}
+.sig-det{font-size:14px;color:var(--t2);line-height:2.1;font-family:'Lora',serif;}
+.sig-det a{color:var(--t2);text-decoration:none;transition:color 0.14s;}
+.sig-det a:hover{color:var(--wt);}
+.sig-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  padding:12px 24px;border-radius:8px;text-decoration:none;transition:all 0.16s;
+  letter-spacing:-0.01em;
+}
+.sbtn.pri{background:var(--wati);color:#0a0c0b;border:1px solid var(--wati);}
+.sbtn.pri:hover{opacity:0.88;transform:translateY(-1px);}
+.sbtn.ghost{background:transparent;color:var(--t2);border:1px solid var(--bmd);}
+.sbtn.ghost:hover{border-color:var(--wati);color:var(--wt);}
+
+@media(max-width:580px){
+  section{padding:60px 0;}
+  .bp-hdr{flex-direction:column;}
+  .bp-tabs{width:100%;}
+  .bptab{flex:1;text-align:center;}
+  .sig{flex-direction:column;align-items:flex-start;padding:52px 0 70px;}
+  .tl-row{grid-template-columns:80px 1fr;}
+  .c-foot{flex-direction:column;align-items:flex-start;}
+  .c-toc{align-items:flex-start;}
+}
+@media(max-width:400px){
+  .metric-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="rbar" id="rbar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">Bhanu Kumar<span class="sep">&times;</span><span class="w">Wati</span></div>
+    <div class="nav-links">
+      <a href="#diagnosis" class="np">Diagnosis</a>
+      <a href="#blueprint" class="np">Blueprint</a>
+      <a href="#buyers"    class="np">Buyer Map</a>
+      <a href="#assets"    class="np">Assets</a>
+      <a href="#work"      class="np">Other Work</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="np cta">Say hello</a>
+    </div>
+    <button class="hbg" id="hbg" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mob">
+  <a href="#diagnosis" onclick="closeMob()">Diagnosis</a>
+  <a href="#blueprint" onclick="closeMob()">Blueprint</a>
+  <a href="#buyers"    onclick="closeMob()">Buyer Map</a>
+  <a href="#assets"    onclick="closeMob()">Assets</a>
+  <a href="#work"      onclick="closeMob()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com" class="cm" onclick="closeMob()">Say hello &rarr;</a>
+</div>
+
+<!-- COVER -->
+<div class="cover reveal">
+  <span class="c-kicker">Proof of Work &middot; Product Marketing, Enablement &middot; Wati</span>
+  <h1 class="c-title">
+    Wati sells<br>
+    <span class="accent">conversations.</span><br>
+    <span class="fade">Does your GTM team</span><br>
+    <span class="fade">know how to have them?</span>
+  </h1>
+  <p class="c-sub">
+    Wati has 16,000+ customers across 190 countries running their entire customer revenue motion through WhatsApp. The platform story is genuinely strong. The harder problem right now: <strong>as Wati scales from a WhatsApp inbox to a full revenue orchestration system, the GTM team needs to sell a fundamentally different product, to a wider buyer set, with materials that keep pace with the platform's evolution.</strong> That's what enablement is for. Here's how I'd build it.
+  </p>
+  <div class="c-badge"><span class="dot"></span>The Diagnosis. The Blueprint. The Assets.</div>
+  <div class="c-foot">
+    <div class="c-info">
+      <strong>Bhanu Kumar</strong>
+      bhanukumar0902@gmail.com &nbsp;&middot;&nbsp; linkedin.com/in/bhanuexcalibur<br>
+      B2B SaaS PMM &middot; Sales Enablement &middot; Conversational Commerce &middot; May 2026
+    </div>
+    <div class="c-toc">
+      <a class="tl" href="#diagnosis">01 / Gap Diagnosis</a>
+      <a class="tl" href="#blueprint">02 / Enablement Blueprint</a>
+      <a class="tl" href="#buyers">03 / Internal Buyer Map</a>
+      <a class="tl" href="#assets">04 / Sample Assets</a>
+      <a class="tl" href="#work">05 / Other Work</a>
+    </div>
+  </div>
+</div>
+
+<!-- 01 GAP DIAGNOSIS -->
+<section id="diagnosis">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 01</span>
+      <span class="sec-nm">Enablement Gap Diagnosis</span>
+    </div>
+
+    <p class="diag-intro reveal">
+      Wati just crossed a <em>product category boundary</em> most companies navigate badly.
+    </p>
+
+    <p class="bp-intro reveal" style="margin-bottom:32px;">
+      Starting as a WhatsApp team inbox and evolving into a revenue orchestration layer, with Astra AI agents, multi-channel orchestration, and campaign analytics on top, is a legitimate platform leap. But the enablement library rarely evolves as fast as the product does. By the time the platform has new capabilities, reps are still pitching the old story, CS is using old feature guides, and partners are positioning you as a chatbot vendor. Here's where the gaps usually show up.
+    </p>
+
+    <div class="gap-cards reveal">
+      <div class="gap-card g1">
+        <div class="gap-num">Gap 01 &mdash; Identity Crisis</div>
+        <div class="gap-title">Reps are selling a WhatsApp inbox. Wati is now selling revenue orchestration.</div>
+        <div class="gap-body">
+          When a product repositions, sales pitches lag by 6 to 12 months. AEs who learned to pitch "shared inbox + chatbot" haven't retooled to sell <strong>Astra AI agents + campaign analytics + revenue intent signals</strong>. The battlecards, talk tracks, and pitch decks haven't caught up. Deals get stuck in feature comparison with tools like Intercom or Freshchat, which is the wrong competitive frame entirely.
+        </div>
+      </div>
+      <div class="gap-card g2">
+        <div class="gap-num">Gap 02 &mdash; Speed vs. Freshness</div>
+        <div class="gap-title">Content gets created at launch. Then it goes stale inside 90 days.</div>
+        <div class="gap-body">
+          Wati ships frequently. Every new Astra capability, pricing change, or partner integration is a potential update to at least 4 to 6 enablement assets. Without a content governance process and clear ownership, the <strong>battlecard in the sales folder is often 2 product cycles behind</strong> what's actually in the product. Reps notice, stop trusting the materials, and build their own talk tracks.
+        </div>
+      </div>
+      <div class="gap-card g3">
+        <div class="gap-num">Gap 03 &mdash; Partner Coverage</div>
+        <div class="gap-title">Partners across 190 countries are largely on their own when positioning Wati.</div>
+        <div class="gap-body">
+          Wati has significant partner and reseller reach, particularly in emerging markets. But enablement programs that don't reach the partner tier leave a large share of deals to chance. A partner in Brazil or Indonesia who can't confidently explain <strong>the difference between Wati's AI layer and a standard chatbot</strong> is going to discount the conversation to close or lose it entirely.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 02 ENABLEMENT BLUEPRINT -->
+<section id="blueprint">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 02</span>
+      <span class="sec-nm">Enablement Blueprint &middot; The First 90 Days</span>
+    </div>
+
+    <p class="bp-intro reveal">
+      The first job isn't to create content. It's to understand <strong>where deals are getting stuck</strong> and build the infrastructure to keep materials current as the platform evolves. Here's how I'd structure the first 90 days across three distinct phases.
+    </p>
+
+    <div class="bp-shell reveal">
+      <div class="bp-hdr">
+        <div>
+          <h3>90-Day Enablement Build</h3>
+          <p>Three phases &middot; audit first, build second, scale third</p>
+        </div>
+        <div class="bp-tabs">
+          <button class="bptab on" onclick="swBP('d30',this)">Days 1&ndash;30</button>
+          <button class="bptab" onclick="swBP('d60',this)">Days 31&ndash;60</button>
+          <button class="bptab" onclick="swBP('d90',this)">Days 61&ndash;90</button>
+        </div>
+      </div>
+      <div class="bp-body">
+
+        <!-- PHASE 1 -->
+        <div class="bpanel on" id="bp-d30">
+          <div class="phase-grid">
+            <div class="pcell">
+              <div class="pcell-label">Diagnostic Work</div>
+              <ul>
+                <li>Ride 6 to 8 live sales calls across deal stages, no materials, just listening</li>
+                <li>Pull last quarter's loss data from HubSpot: where are deals dying and why?</li>
+                <li>Interview 4 to 5 AEs and 3 CSMs: "what do you reach for before a tough call?"</li>
+                <li>Audit the existing enablement library: what exists, what's stale, what's missing</li>
+                <li><strong>Talk to CS leads</strong> to map the top 5 renewal/expansion objections</li>
+              </ul>
+            </div>
+            <div class="pcell">
+              <div class="pcell-label">Competitive Landscape Read</div>
+              <ul>
+                <li>Map the real competitors by deal stage: early funnel vs. late-stage displacement</li>
+                <li>Identify where Respond.io, Bird, and Intercom are winning and on what claims</li>
+                <li>Pull G2 reviews for Wati and top 3 competitors: what are buyers actually saying?</li>
+                <li><strong>Document "tribal knowledge"</strong> from top AEs before it stays informal</li>
+                <li>Understand partner tier structure and what materials they currently use</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>The output:</strong> A short diagnostic brief shared with Sales leadership and CS. Not a deck. A one-page document that names the three biggest enablement gaps by deal stage and gets alignment before anything is built.
+          </div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div class="bpanel" id="bp-d60">
+          <div class="phase-grid">
+            <div class="pcell">
+              <div class="pcell-label">Core Asset Build</div>
+              <ul>
+                <li><strong>Battlecards</strong> for top 3 competitors: Respond.io, Bird/MessageBird, and Intercom (for cross-sell context)</li>
+                <li>Platform narrative one-pager: explaining the full Wati stack from inbox to Astra</li>
+                <li>Discovery framework: 6 to 8 questions that surface the right buyer signals</li>
+                <li>New hire ramp module: the Wati product story in 30 minutes, not 3 days</li>
+                <li>Objection bank: top 12 objections mapped to response frameworks by persona</li>
+              </ul>
+            </div>
+            <div class="pcell">
+              <div class="pcell-label">Infrastructure Setup</div>
+              <ul>
+                <li>Evaluate LMS options against the team's actual workflow, not a feature checklist</li>
+                <li>Set up content governance: every asset has an owner, a review date, and a retirement trigger</li>
+                <li>Create a versioning convention: no more "battlecard_v4_FINAL_revised.pdf"</li>
+                <li>Build a pilot group of 3 reps to test materials on live deals before broad rollout</li>
+                <li><strong>Establish the feedback loop</strong> from deal loss reviews into content updates</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>The shift in days 31 to 60:</strong> Nothing goes to the full team until the pilot group has tested it in real deals. One bad battlecard that gets used on 20 calls before anyone catches the error is worse than no battlecard. Quality gates matter here.
+          </div>
+        </div>
+
+        <!-- PHASE 3 -->
+        <div class="bpanel" id="bp-d90">
+          <div class="phase-grid">
+            <div class="pcell">
+              <div class="pcell-label">Scale and Coverage</div>
+              <ul>
+                <li>CS and Support assets: feature explainers, use case guides for top 5 Wati verticals</li>
+                <li>Partner enablement kit: onboarding, co-sell guide, demo script, and regional positioning notes</li>
+                <li>Renewal and expansion playbook for CS: when to introduce Astra, how to frame the upsell</li>
+                <li>Structured new hire ramp program: week-by-week learning path with checkpoints</li>
+                <li><strong>Content consumption dashboard</strong> showing what's being used and what's being skipped</li>
+              </ul>
+            </div>
+            <div class="pcell">
+              <div class="pcell-label">Success Metrics (Day 90 Baseline)</div>
+              <ul>
+                <li>First enablement asset quality gate passed with pilot group feedback</li>
+                <li>Core library: at least 80% of assets with an assigned owner and review date</li>
+                <li>Partner kit deployed to at least 2 regional partner cohorts</li>
+                <li>Ramp time for new AE hires: baseline established for future comparison</li>
+                <li><strong>Win rate by deal type</strong> tracked and benchmarked against pre-program baseline</li>
+              </ul>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div class="mcard">
+              <div class="mcard-l">Target Metric</div>
+              <div class="mcard-v">Win Rate</div>
+              <div class="mcard-d">Improvement tracked by competitive deal type</div>
+            </div>
+            <div class="mcard">
+              <div class="mcard-l">Target Metric</div>
+              <div class="mcard-v">Ramp Time</div>
+              <div class="mcard-d">Days to first deal for new AE hires</div>
+            </div>
+            <div class="mcard">
+              <div class="mcard-l">Target Metric</div>
+              <div class="mcard-v">Asset Health</div>
+              <div class="mcard-d">% of library reviewed within the last 60 days</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 03 INTERNAL BUYER MAP -->
+<section id="buyers">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 03</span>
+      <span class="sec-nm">Internal Buyer Map &middot; Who Enablement Actually Serves</span>
+    </div>
+
+    <p class="ibm-intro reveal">
+      Enablement has internal buyers too. <strong>AEs, CSMs, and Partners each need different things from the same enablement program,</strong> and if materials are built for one group without thinking about the others, adoption falls apart. Here's how I'd map their needs and the specific gap in what they can currently do without better materials.
+    </p>
+
+    <div class="persona-sel reveal">
+      <div class="ptab" onclick="swPersona('ae',this)">
+        <div class="ptab-role">Internal Buyer 01</div>
+        <div class="ptab-name">Account Executive</div>
+        <div class="ptab-sub">Closing net-new and expansion deals</div>
+      </div>
+      <div class="ptab" onclick="swPersona('csm',this)">
+        <div class="ptab-role">Internal Buyer 02</div>
+        <div class="ptab-name">Customer Success Manager</div>
+        <div class="ptab-sub">Retention, upsell, and customer health</div>
+      </div>
+      <div class="ptab" onclick="swPersona('partner',this)">
+        <div class="ptab-role">Internal Buyer 03</div>
+        <div class="ptab-name">Channel Partner</div>
+        <div class="ptab-sub">Regional reseller, 190+ country footprint</div>
+      </div>
+    </div>
+
+    <div class="p-prompt reveal" id="p-prompt">Select an internal buyer above to see their enablement profile.</div>
+
+    <div class="pcard reveal" id="pcard" style="display:none;">
+      <div class="pcard-top">
+        <div class="pcard-tag" id="pc-tag"></div>
+        <div class="pcard-name" id="pc-name"></div>
+        <div class="pcard-desc" id="pc-desc"></div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-col">
+          <h5>What They Need to Win</h5>
+          <ul id="pc-needs"></ul>
+        </div>
+        <div class="pcard-col">
+          <h5>Where They Get Stuck</h5>
+          <ul id="pc-gaps"></ul>
+        </div>
+        <div class="pcard-msg">
+          <h5>Enablement Priority for This Group</h5>
+          <p id="pc-priority"></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 04 SAMPLE ASSETS -->
+<section id="assets">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 04</span>
+      <span class="sec-nm">Sample Assets &middot; What the Work Looks Like in Practice</span>
+    </div>
+
+    <p class="copy-intro reveal">
+      These are not templates. Each one is built around a specific moment in Wati's current sales or retention motion. The annotation below each explains what problem it solves and why the structure is the way it is.
+    </p>
+
+    <!-- ASSET 1: Battlecard excerpt -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Competitive Battlecard &middot; Wati vs. Respond.io &middot; AE Pocket Reference</span>
+        <span class="cbadge battlecard">Battlecard</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">When they say "we're also looking at Respond.io"</div>
+        <div class="ctxt">
+          Don't go feature-for-feature. That's where Wati loses on paper and wins on reality.<br><br>
+          <strong>The frame shift:</strong> Respond.io is built for omnichannel routing. Wati is built for WhatsApp-first revenue. If the buyer's business runs primarily on WhatsApp, that distinction matters a lot.<br><br>
+          Say: <em>"Respond.io is a strong platform if you need a unified inbox across 8 different channels. The question is whether that's your actual problem. If 80% of your customer conversations, sales, and support are happening on WhatsApp, you want a platform that's built around that channel at every layer, not one where WhatsApp is just another tab. Astra's AI agents, the campaign analytics, the Meta partnership integration: all of that is WhatsApp-native by design. Respond.io can plug into WhatsApp. Wati is built from it."</em><br><br>
+          <strong>If they push on breadth:</strong> Acknowledge it. "If you genuinely need to manage LINE, Telegram, and WeChat at the same volume as WhatsApp, Respond.io is probably a better fit. Let's figure out what your actual channel mix looks like before we go further."
+        </div>
+        <div class="cwhy">
+          <strong>Why this works:</strong> The instinct when a competitor comes up is to defend Wati's feature set. That's usually the wrong move. The frame shift to "WhatsApp-native vs. WhatsApp-included" repositions the conversation around how the buyer's business actually operates, not how two products compare on a slide. The acknowledgment at the end is important: reps who admit when a competitor fits better build more credibility on the deals where Wati genuinely does.
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSET 2: New hire onboarding module -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">New Hire Ramp Module &middot; The Wati Platform Story in 20 Minutes</span>
+        <span class="cbadge onboard">Onboarding</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Three questions every new AE should be able to answer on week one</div>
+        <div class="ctxt">
+          Most onboarding documents try to explain the whole product. New hires don't need the whole product. They need to be able to answer three questions in a 15-minute discovery call without reaching for their notes.<br><br>
+
+          <strong>Question 1: "What does Wati actually do?"</strong><br>
+          The answer that works: "Wati runs on WhatsApp's official API and turns the channel into a full revenue system. You can send campaigns, manage all customer conversations in a shared inbox, build AI agents that handle support and lead qualification, and see which conversations are actually converting. Think of it as CRM-adjacent infrastructure that lives where your customers already talk to you."<br><br>
+
+          <strong>Question 2: "How is this different from just using the WhatsApp Business App?"</strong><br>
+          The answer that works: "The free WhatsApp Business App is one phone, one person. Wati gives you team-wide access, automation, AI, analytics, and access to WhatsApp features the basic app doesn't support, like broadcast campaigns and verified business templates. It's the difference between a personal inbox and a business operating system."<br><br>
+
+          <strong>Question 3: "What's Astra?"</strong><br>
+          The answer that works: "Astra is Wati's AI layer. You train it on your business, your FAQs, your products, and deploy it to handle conversations on WhatsApp, your website, or voice. It's not a scripted chatbot. It understands context, responds like a human, and hands off to a real agent when the situation calls for it. Businesses use it to qualify leads, answer support questions at 2am, and free up their team for the conversations that actually need a person."
+        </div>
+        <div class="cwhy">
+          <strong>Why this structure:</strong> Most onboarding modules teach features. This one teaches the story, then the positioning, then the differentiator, in the order a prospect will actually ask about them. A new AE who can answer these three questions clearly can run a credible first call. Everything else can come later.
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSET 3: Objection bank extract -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Objection Bank Extract &middot; Top 4 &middot; Pricing and Switching Cost</span>
+        <span class="cbadge objection">Objection Handling</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">The four objections that kill deals in the evaluation stage</div>
+        <div class="ctxt">
+          These aren't hypothetical. They're the objections that appear in loss notes and live call recordings when deals stall between demo and close.
+        </div>
+        <div class="obj-table-wrap" style="overflow-x:auto;">
+          <table class="obj-table">
+            <thead>
+              <tr>
+                <th style="min-width:170px;">Objection</th>
+                <th style="min-width:220px;">What's Really Being Said</th>
+                <th style="min-width:240px;">The Response That Works</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>"It's too expensive"</td>
+                <td>They haven't connected Wati's cost to a measurable outcome yet. Pricing feels abstract when value isn't anchored.</td>
+                <td>Ask: "What are you currently paying, in time or tools, to handle the volume of WhatsApp conversations your team manages?" Then build the ROI number with them, not at them.</td>
+              </tr>
+              <tr>
+                <td>"We'd need to migrate all our contacts"</td>
+                <td>Switching cost is real. They're worried about disruption more than the migration itself.</td>
+                <td>"The migration itself is usually a few hours with our import tools. What we've seen take longer is the internal alignment on who owns the new process. Let's talk about that piece and whether we can run a parallel test with one team first."</td>
+              </tr>
+              <tr>
+                <td>"We already have a chatbot"</td>
+                <td>They're equating Astra with what they've already tried: a scripted bot that frustrates customers.</td>
+                <td>Don't defend Astra on paper. Ask them what their current chatbot handles and where it breaks. The answer almost always reveals the gap. Then show Astra handling the specific scenario they just described.</td>
+              </tr>
+              <tr>
+                <td>"Can we trial it first?"</td>
+                <td>They need proof before commitment. This is actually a good sign, not a delay tactic.</td>
+                <td>Structured trials work better than open-ended ones. "Yes, and here's what we'd set up in 14 days to give you something real to evaluate, not just access to a dashboard." Define the success metric upfront.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cwhy" style="margin-top:16px;">
+          <strong>How this gets used:</strong> This table lives in the battlecard system and is surfaced in HubSpot at the evaluation stage. It's updated every quarter based on new loss notes, not just when someone remembers to update it. The "what's really being said" column is the most important part: reps who understand the underlying concern respond better than reps who have memorized a script.
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSET 4: Partner enablement -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Partner Positioning Note &middot; Regional Enablement &middot; APAC and India Market</span>
+        <span class="cbadge partner">Partner Enablement</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">How to position Wati to a buyer who already uses WhatsApp for everything</div>
+        <div class="ctxt">
+          In markets like India, Indonesia, and Brazil, WhatsApp isn't a "channel." It's where business happens. Buyers in these regions don't need to be convinced that WhatsApp matters. They need a different conversation.<br><br>
+          <strong>The positioning shift for APAC and LatAm partners:</strong><br><br>
+          Skip the "WhatsApp for business" pitch. They know WhatsApp. The question they have is: "Why do I need Wati if I already have the WhatsApp Business App?"<br><br>
+          The answer to lead with: <em>"The Business App is fine until you have more than one person who needs to reply to customers, more than one campaign to run in a month, or a competitor who's responding at 3am. Wati is what happens when you take WhatsApp seriously as a business channel, not just as a messaging app."</em><br><br>
+          For SMBs in these markets specifically: lean on setup speed and Shopify integration. Most of these buyers aren't evaluating a feature list. They're asking "how fast can I be running and does it talk to my store?"<br><br>
+          For larger businesses: the Astra angle works well. Framing it as "your entire support team, available 24/7, trained on your actual business" lands better than any technical description of AI agents.
+        </div>
+        <div class="cwhy">
+          <strong>Why this needs to be market-specific:</strong> Generic partner enablement materials talk about Wati as if every prospect comes in the same way. A partner in Jakarta who uses this deck for a 30-person D2C brand is operating in a completely different context than one in London pitching a B2B SaaS company. The materials need to acknowledge that, or partners adapt them on their own and consistency breaks down.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 05 OTHER WORK -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 05</span>
+      <span class="sec-nm">Other Relevant Work</span>
+    </div>
+    <div class="wgrid reveal">
+      <a href="https://bhanuexcalibur.github.io/Razorpay/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; Fintech / B2B SaaS</div>
+        <h4>Razorpay</h4>
+        <p>Messaging audit, GTM brief, segment positioning, and a sales enablement objection card for India's leading payments platform.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Veeva/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; Enterprise SaaS</div>
+        <h4>Veeva Systems</h4>
+        <p>Buyer map, messaging audit, and copy samples for an enterprise PMM role at a life sciences platform with 35,000+ customers.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/ChargeBee/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; SaaS / Subscription</div>
+        <h4>Chargebee</h4>
+        <p>Positioning audit across buyer personas, a GTM brief for a core product area, and copy for customer lifecycle moments.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/RevolutBusiness/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; Fintech / SMB</div>
+        <h4>Revolut Business</h4>
+        <p>GTM strategy and messaging for Revolut's SMB banking product, with a focus on competitive positioning and segment-specific copy.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Continuous/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; HR Tech</div>
+        <h4>Continuous</h4>
+        <p>Positioning and GTM work for an HR platform, covering persona mapping, messaging architecture, and channel copy samples.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/CashFree/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &middot; Payments / API</div>
+        <h4>Cashfree Payments</h4>
+        <p>Developer-first messaging, competitive audit, and GTM brief for a B2B payments API platform in a crowded India market.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">LinkedIn</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#0a0c0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/1W1Az06F0vGN7jFRMqfChGeXIgyJjLK_D/view" target="_blank" rel="noopener">Full resume &#8594;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Reading bar
+window.addEventListener('scroll',function(){
+  var el=document.getElementById('rbar');
+  var s=window.scrollY||document.documentElement.scrollTop;
+  var d=document.documentElement.scrollHeight-window.innerHeight;
+  el.style.width=(d>0?(s/d*100):0)+'%';
+});
+
+// Mobile nav
+function toggleMob(){
+  document.getElementById('mob').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+function closeMob(){
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+// Blueprint tabs
+function swBP(id,btn){
+  document.querySelectorAll('.bpanel').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.bptab').forEach(function(b){b.classList.remove('on');});
+  document.getElementById('bp-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Internal buyer personas
+var personas={
+  ae:{
+    tag:'Internal Buyer 01 &middot; Sales',
+    name:'Account Executive',
+    desc:'Net-new and expansion deals, SMB to mid-market, 190 countries',
+    needs:[
+      '<strong>Battlecards</strong> that are current, fast to scan, and written for a live call, not a read-through',
+      'A clear platform narrative for when the conversation moves from inbox to Astra and revenue orchestration',
+      'Discovery question framework: what to ask to surface whether this is a WhatsApp-first business',
+      'Objection responses for the 4 to 6 objections that come up in every evaluation call',
+      'Competitive positioning that explains when Wati wins and why, not just what it does'
+    ],
+    gaps:[
+      'Current materials were written for the WhatsApp inbox story, not the full revenue orchestration platform',
+      'No structured handoff from AE to CS: what gets communicated vs. what gets dropped',
+      'Competitive battlecards that exist are not refreshed on a predictable cadence',
+      'New AE ramp is largely informal, dependent on buddy system and manager quality',
+      'No deal-stage-specific content: same deck goes into a first call and a final evaluation'
+    ],
+    priority:'A repositioned pitch deck for the Wati full platform story, one competitive battlecard pilot (Respond.io), and a structured discovery framework. All three before anything else.'
+  },
+  csm:{
+    tag:'Internal Buyer 02 &middot; Customer Success',
+    name:'Customer Success Manager',
+    desc:'Retention, health monitoring, expansion into Astra and advanced features',
+    needs:[
+      'Feature explainers they can send to customers when new capabilities launch, not just internal release notes',
+      'Expansion playbook: when is the right moment to introduce Astra, and how do you frame it?',
+      'Use case guides for Wati\'s top 5 customer verticals: e-commerce, education, fintech, healthcare, agencies',
+      'Renewal objection handling: how to respond when a customer is evaluating alternatives at contract time',
+      '<strong>Escalation playbooks</strong> for common support escalations that shouldn\'t need engineering'
+    ],
+    gaps:[
+      'CS often finds out about new features at the same time customers do, not before',
+      'No structured renewal playbook: each CSM handles it differently based on experience',
+      'Upsell to Astra relies heavily on individual CS knowledge, not a repeatable process',
+      'Customer-facing product updates are written for marketing, not for CS to use in conversations',
+      'No documented framework for when a struggling account becomes an expansion opportunity'
+    ],
+    priority:'A launch-day readiness process so CS teams can speak to new features confidently from day one, plus a basic renewal and expansion playbook for the Astra upsell motion.'
+  },
+  partner:{
+    tag:'Internal Buyer 03 &middot; Channel',
+    name:'Channel Partner',
+    desc:'Regional reseller and co-sell partner, operating across 190+ countries',
+    needs:[
+      'A self-service onboarding kit that explains Wati\'s platform and positioning without requiring a call',
+      'Market-specific positioning notes: how to sell Wati in WhatsApp-native markets vs. multi-channel markets',
+      'A demo script they can run independently to a prospect without needing Wati SE support',
+      'Co-sell guide: when to bring in Wati directly vs. handle the deal in-channel',
+      '<strong>Product training modules</strong> that update automatically when new features ship, not via email'
+    ],
+    gaps:[
+      'Partners in emerging markets are largely positioning Wati based on their own interpretation of the product',
+      'No structured way to certify partner readiness before they run demos or close deals',
+      'Wati\'s shift to a full revenue orchestration platform hasn\'t been communicated clearly through the partner tier',
+      'No regional variation in positioning materials: the same one-pager goes to a Jakarta reseller and a London agency',
+      'Partner feedback on deal dynamics doesn\'t make it back into the enablement library'
+    ],
+    priority:'A partner onboarding kit with market-specific positioning notes for at least APAC and LatAm, plus a demo guide that can be run independently. This is the enablement gap with the widest coverage impact.'
+  }
+};
+
+function swPersona(type,card){
+  document.querySelectorAll('.ptab').forEach(function(t){t.classList.remove('on');});
+  card.classList.add('on');
+  var d=personas[type];
+  document.getElementById('pc-tag').innerHTML=d.tag;
+  document.getElementById('pc-name').textContent=d.name;
+  document.getElementById('pc-desc').textContent=d.desc;
+  var needsEl=document.getElementById('pc-needs');
+  needsEl.innerHTML='';
+  d.needs.forEach(function(n){var li=document.createElement('li');li.innerHTML=n;needsEl.appendChild(li);});
+  var gapsEl=document.getElementById('pc-gaps');
+  gapsEl.innerHTML='';
+  d.gaps.forEach(function(g){var li=document.createElement('li');li.innerHTML=g;gapsEl.appendChild(li);});
+  document.getElementById('pc-priority').textContent=d.priority;
+
+  var pp=document.getElementById('p-prompt');
+  pp.classList.add('hide');
+  var pc=document.getElementById('pcard');
+  pc.style.display='block';
+  pc.style.opacity='0';
+  pc.style.transform='translateY(10px)';
+  pc.style.transition='opacity 0.28s ease,transform 0.28s ease';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    pc.style.opacity='1';pc.style.transform='translateY(0)';
+  });});
+}
+
+// Scroll reveal
+if('IntersectionObserver' in window){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}
+    });
+  },{threshold:0.05,rootMargin:'0px 0px -10px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+}
+
+window.addEventListener('load',function(){
+  document.querySelectorAll('.reveal').forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight){el.classList.add('in');}
+  });
+});
+setTimeout(function(){
+  document.querySelectorAll('.reveal').forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight){el.classList.add('in');}
+  });
+},200);
+</script>
+</body>
+</html>
